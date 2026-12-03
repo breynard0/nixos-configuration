@@ -32,6 +32,7 @@ in
     chromium # Required by the JetBrains markdown plugin preview
     custom.helium
     custom.ytubic
+    custom.flectar-mail
     inputs.myreview.packages.${pkgs.stdenv.hostPlatform.system}.default
     # Shares its binary name with git-delta, which git reaches by store path.
     (pkgs.lib.hiPrio inputs.delta.packages.${pkgs.stdenv.hostPlatform.system}.delta)
