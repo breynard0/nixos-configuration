@@ -20,10 +20,13 @@
 
   boot.kernelParams = [ "preempt=full" ];
 
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
-    extraArgs = [ "--autopower" ];
+    config = {
+      default_sched = "scx_lavd";
+      default_mode = "Auto";
+      scheds.scx_lavd.auto_mode = [ "--autopower" ];
+    };
   };
 
   systemd.oomd.enableUserSlices = true;
@@ -45,8 +48,6 @@
   nix.daemonIOSchedClass = "idle";
   systemd.services.nix-daemon.serviceConfig.MemoryHigh = "12G";
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=1G
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "1G";
   systemd.coredump.settings.Coredump.MaxUse = "500M";
 }

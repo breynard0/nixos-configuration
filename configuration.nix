@@ -136,7 +136,7 @@
   ];
 
   nixpkgs.config.permittedInsecurePackages = [
-    "ventoy-1.1.12"
+    "ventoy-1.1.18"
   ];
 
   # Select internationalisation properties.
@@ -172,6 +172,9 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  # TiLP is GTK 2 only.
+  nixpkgs.config.problems.handlers."gtk+".broken = "warn";
 
   security.polkit.enable = true;
 

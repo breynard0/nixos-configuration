@@ -68,8 +68,9 @@ in
   ];
 
   # uxplay announces itself through avahi.
-  services.avahi.publish = {
-    enable = true;
-    userServices = true;
+  services.avahi.settings.publish = {
+    disable-publishing = false;
+    disable-user-service-publishing = false;
+    publish-addresses = true;
   };
 }

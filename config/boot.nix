@@ -56,10 +56,8 @@ in
     "ntsync"
   ];
 
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = false;
   boot.initrd.services.lvm.enable = false;
-  boot.initrd.verbose = false;
   boot.consoleLogLevel = 3;
   boot.plymouth.enable = true;
 

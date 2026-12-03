@@ -11,9 +11,6 @@
       vpl-gpu-rt
 
       intel-compute-runtime
-      # libze_intel_gpu lives in a separate output; without it Level Zero
-      # sees only the NPU.
-      intel-compute-runtime.drivers
       level-zero
 
       lsfg-vk

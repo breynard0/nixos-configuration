@@ -152,6 +152,7 @@ in
   };
 
   home.pointerCursor = {
+    enable = true;
     package = cursorTheme;
     name = cursorThemeName;
     size = cursorSize;
