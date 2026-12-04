@@ -1,6 +1,12 @@
 --- a/extension.js
 +++ b/extension.js
-@@ -8,6 +8,7 @@
+@@ -3,11 +3,13 @@
+ 
+ import St from 'gi://St';
+ import Gio from 'gi://Gio';
++import GLib from 'gi://GLib';
+ import Cogl from 'gi://Cogl';
+ import Cairo from 'gi://cairo';
  import Shell from 'gi://Shell';
  import Clutter from 'gi://Clutter';
  import GObject from 'gi://GObject';
@@ -8,27 +14,25 @@
  
  import * as Main from 'resource:///org/gnome/shell/ui/main.js';
  import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
-@@ -309,6 +310,13 @@
-         this.set_content(content);
-         this.$meta = {scale, texture, width: texture.get_width() - 1, height: texture.get_height() - 1};
-         this.$pick = this.$$pick;
+@@ -284,12 +286,21 @@
+                 let x = Math.round(u * scale),
+                     y = Math.round(v * scale),
+                     stream = Gio.MemoryOutputStream.new_resizable(); // HACK: workaround for https://gitlab.gnome.org/GNOME/mutter/-/work_items/3621
++                if(!texture || x < 0 || y < 0 || x > width || y > height) return void stream.close(null);
+                 Shell.Screenshot.composite_to_stream(texture, x, y, 1, 1, scale, null, 0, 0, 1, stream).then(pixbuf => {
++                    if(!texture) return;
+                     this.$color.fromPixels(pixbuf.get_pixels());
+                     this.$src.viewer.hub?.summon(this[K.PVWS] ? null : texture, x, y, width, height, scale);
+                 }).catch(() => this.$finish()).finally(() => stream.close(null)); // async-fetch pixels on demand to avoid startup latency (PNG encoder?)
+             }[$$].call(this.$coords && [[this, ...this.$coords]]),
+         });
 +        this.connect('destroy', () => {
 +            this.$pick = T.nop;
-+            this.$meta = null;
++            texture = null;
 +            this.set_content(null);
 +            // the stage snapshot is only freed once its JS wrappers are collected
 +            [500, 2000].forEach(ms => GLib.timeout_add(GLib.PRIORITY_LOW, ms, () => (System.gc(), GLib.SOURCE_REMOVE)));
 +        });
-         if(this.$coords) this.$pick(this.$coords);
      }
  
-@@ -332,7 +340,9 @@
-             {scale, width, height, texture} = this.$meta,
-             stream = Gio.MemoryOutputStream.new_resizable(),
-             [a, b, w, h, c_x, c_y, r] = this.$getLoupe(x, y, scale, width, height);
-+        if(a < 0 || b < 0 || w < 1 || h < 1 || a + w > texture.get_width() || b + h > texture.get_height()) return null;
-         return Shell.Screenshot.composite_to_stream(texture, a, b, w, h, scale, null, 0, 0, 1, stream).then(pixbuf => {
-+            if(!this.$meta) return;
-             let pixels = pixbuf.get_pixels();
-             this.$color.fromPixels(pixels, (c_y * w + c_x) * 4);
-             this.$src.viewer?.hub?.summon({x, y, color: this.$color, pixels, area: [w, h, c_x, c_y, r]});
+     $genViewer() {
