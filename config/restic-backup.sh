@@ -33,6 +33,7 @@ restic backup \
   --exclude /home/breynard/Videos \
   --exclude /home/breynard/vibecoded/lapse-defeater/ \
   --exclude '**/.venv' \
+  --exclude '**/.direnv' \
   --exclude '**/target' \
   /home/breynard/
 
