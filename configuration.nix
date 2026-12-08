@@ -19,6 +19,9 @@
     # Set up GDM and GNOME
     ./config/gnome.nix
 
+    # Hyprland + Noctalia as a second session
+    ./config/hyprland.nix
+
     # Configure pipewire
     ./config/pipewire.nix
 

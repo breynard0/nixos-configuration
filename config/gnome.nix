@@ -14,7 +14,7 @@ in
   environment.systemPackages = with pkgs; [
     gnomeExtensions.blur-my-shell
     gnomeExtensions.appindicator
-    gnomeExtensions.forge
+    gnomeExtensions.pop-shell
     gnomeExtensions.all-in-one-clipboard
     gnomeExtensions.color-picker
     gnomeExtensions.battery-time-percentage-compact

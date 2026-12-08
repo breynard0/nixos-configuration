@@ -5,6 +5,7 @@
   dinosaur-lockscreen = pkgs.callPackage ./dinosaur-lockscreen { };
   flectar-mail = pkgs.callPackage ./flectar-mail.nix { };
   helium = pkgs.callPackage ./helium.nix { };
+  orca-ide = pkgs.callPackage ./orca-ide.nix { };
   sheepit-client = pkgs.callPackage ./sheepit-client.nix { };
   tilp = pkgs.callPackage ./tilp.nix { };
   ytubic = pkgs.callPackage ./ytubic.nix { };

@@ -6,17 +6,6 @@
 }:
 let
   custom = import ../pkgs { inherit pkgs inputs; };
-
-  # Forge never reads its *-border-color gschema keys: at runtime it only
-  # applies CSS class names, and its prefs UI writes colours straight into this
-  # stylesheet. So the border colours have to be set in the sheet itself.
-  # Recolours the whole Forge palette (tiled, split, stacked, tabbed, floated
-  # and the drag previews) to #3584e4, keeping each rule's alpha. The drop
-  # shadows and the tabbed background are left alone.
-  forgeStylesheet = pkgs.runCommand "forge-blue-borders.css" { } ''
-    sed -E 's/rgba\((236, 94, 94|255, 246, 108|247, 162, 43|1[78], 199, 224|180, 167, 214|162, 247, 43), ?([0-9.]+)\)/rgba(53, 132, 228, \2)/g' \
-      ${pkgs.gnomeExtensions.forge}/share/gnome-shell/extensions/forge@jmmaranan.com/stylesheet.css > $out
-  '';
 in
 {
   dconf = {
@@ -27,7 +16,7 @@ in
         enabled-extensions = [
           pkgs.gnomeExtensions.blur-my-shell.extensionUuid
           pkgs.gnomeExtensions.appindicator.extensionUuid
-          pkgs.gnomeExtensions.forge.extensionUuid
+          pkgs.gnomeExtensions.pop-shell.extensionUuid
           pkgs.gnomeExtensions.all-in-one-clipboard.extensionUuid
           pkgs.gnomeExtensions.color-picker.extensionUuid
           pkgs.gnomeExtensions.battery-time-percentage-compact.extensionUuid
@@ -86,7 +75,7 @@ in
       "org/gnome/mutter/keybindings" = {
         switch-monitor = [ "XF86Display" ];
       };
-      # Let Forge place large new windows instead of Mutter maximizing them.
+      # Let Pop Shell place large new windows instead of Mutter maximizing them.
       "org/gnome/mutter" = {
         auto-maximize = false;
         experimental-features = [ ];
@@ -96,7 +85,7 @@ in
       };
       "org/gnome/desktop/wm/keybindings" = {
         close = [ "<Super><Shift>q" ];
-        # <Super>h is Forge's focus-left.
+        # <Super>h is Pop Shell's focus-left.
         minimize = [ ];
         move-to-workspace-1 = [ "<Super><Shift>1" ];
         move-to-workspace-2 = [ "<Super><Shift>2" ];
@@ -161,27 +150,48 @@ in
       };
       "org/gnome/desktop/wm/preferences" = {
         num-workspaces = 10;
+        focus-mode = "sloppy";
       };
       "org/gnome/shell/extensions/blur-my-shell/applications" = {
         blur = true;
       };
+      # Blur my Shell 78 switched the default from transparent to automatic.
+      "org/gnome/shell/extensions/blur-my-shell/panel".style-panel = 0;
       "org/gnome/shell" = {
         always-show-log-out = true;
       };
-      "org/gnome/shell/extensions/forge" = {
-        focus-on-hover-enabled = true;
-        stacked-tiling-mode-enabled = false;
-        tabbed-tiling-mode-enabled = false;
-        dnd-center-layout = "swap";
-        focus-border-toggle = true;
-        window-gap-size = lib.hm.gvariant.mkUint32 4;
-      };
-      # Blanked because these collide with bindings already claimed elsewhere.
-      "org/gnome/shell/extensions/forge/keybindings" = {
-        window-swap-last-active = [ ];
-        window-toggle-float = [ ];
-        window-snap-center = [ ];
-        window-focus-right = [ ];
+      "org/gnome/shell/extensions/pop-shell" = {
+        tile-by-default = true;
+        stacking-with-mouse = false;
+        active-hint = true;
+        hint-color-rgba = "rgba(53, 132, 228, 1)";
+        gap-inner = lib.hm.gvariant.mkUint32 4;
+        gap-outer = lib.hm.gvariant.mkUint32 4;
+
+        focus-left = [ "<Super>h" ];
+        focus-down = [ "<Super>j" ];
+        focus-up = [ "<Super>k" ];
+        # <Super>l locks the screen.
+        focus-right = [ ];
+        tile-move-left-global = [ "<Shift><Super>h" ];
+        tile-move-down-global = [ "<Shift><Super>j" ];
+        tile-move-up-global = [ "<Shift><Super>k" ];
+        tile-move-right-global = [ "<Shift><Super>l" ];
+        tile-orientation = [ "<Super>g" ];
+        toggle-tiling = [ "<Super>w" ];
+        toggle-floating = [ "<Shift><Super>c" ];
+        # <Super>Return launches alacritty.
+        tile-enter = [ "<Super>r" ];
+        toggle-stacking-global = [ ];
+        # Needs pop-launcher, which is not installed.
+        activate-launcher = [ ];
+        # GNOME's own <Super><Shift>arrow bindings keep these.
+        pop-monitor-left = [ ];
+        pop-monitor-right = [ ];
+        pop-monitor-up = [ ];
+        pop-monitor-down = [ ];
+        pop-workspace-up = [ ];
+        pop-workspace-down = [ ];
       };
       "org/gnome/desktop/background" = {
         picture-uri = "file://${../resources/train_wallpaper.jpg}";
@@ -211,6 +221,4 @@ in
   dconf.settings."org/gnome/desktop/wm/preferences" = {
     button-layout = "appmenu:";
   };
-
-  home.file.".config/forge/stylesheet/forge/stylesheet.css".source = forgeStylesheet;
 }
