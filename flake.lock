@@ -204,14 +204,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796391980,
-        "narHash": "sha256-jw1CfvGLE3ZaPY2XHTRrshhaUotU1PgWDRd7gecX7Mo=",
-        "path": "/home/breynard/Agentic/MyReview",
-        "type": "path"
+        "lastModified": 1796845734,
+        "narHash": "sha256-Fq/mUHB2J23oVWHN7s1cC2DTB/zjZqrgMnNdaQ/cY0U=",
+        "ref": "refs/heads/skip-reason-and-rejected-move",
+        "rev": "6779b39c3b8c838a371a595eb19d9a37c3a2b38a",
+        "revCount": 32,
+        "type": "git",
+        "url": "ssh://git@github.com/breynard0/MyReview"
       },
       "original": {
-        "path": "/home/breynard/Agentic/MyReview",
-        "type": "path"
+        "type": "git",
+        "url": "ssh://git@github.com/breynard0/MyReview"
       }
     },
     "nix-flatpak": {

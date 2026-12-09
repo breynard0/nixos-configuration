@@ -119,6 +119,11 @@
     "breynard"
   ];
 
+  nix.settings.substituters = [ "https://cache.breynard.net" ];
+  nix.settings.trusted-public-keys = [
+    "vps-laptop-build-1:JM8s5iyIRuln9MQ0WEgwKu6ajbTGfL1ocN9Qz9EJJQs="
+  ];
+
   networking.hostName = "breynard-laptop"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 

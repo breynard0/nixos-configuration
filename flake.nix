@@ -44,7 +44,7 @@
     };
 
     myreview = {
-      url = "path:/home/breynard/Agentic/MyReview";
+      url = "git+ssh://git@github.com/breynard0/MyReview";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
