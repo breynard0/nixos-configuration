@@ -14,6 +14,7 @@
     ./config/zed.nix
     ./config/nixvim.nix
     ./config/dconf.nix
+    ./config/gnome-web.nix
     ./config/pi.nix
     ./config/claude.nix
   ];
