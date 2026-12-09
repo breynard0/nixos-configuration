@@ -21,7 +21,7 @@ in
 {
   dconf.settings = {
     "org/gnome/epiphany" = {
-      homepage-url = "about:blank";
+      homepage-url = "about:newtab";
       restore-session-policy = "crashed";
       default-search-engine = "Kagi";
       incognito-search-engine = "Kagi";
