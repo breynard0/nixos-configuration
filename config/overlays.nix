@@ -3,6 +3,23 @@
   nixpkgs.overlays = [
     inputs.claude-code.overlays.default
 
+    # Since GNOME 51, connecting or disconnecting a monitor makes Pop Shell move
+    # every tiled window to an "unused" workspace. Keep each on its workspace.
+    (_final: prev: {
+      gnomeExtensions = prev.gnomeExtensions // {
+        pop-shell = prev.gnomeExtensions.pop-shell.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            substituteInPlace $out/share/gnome-shell/extensions/pop-shell@system76.com/extension.js \
+              --replace-fail "if (f.monitor === old_monitor) {" \
+                "if (f.monitor === old_monitor && old_monitor !== new_monitor) {" \
+              --replace-fail "f.workspace = 0;" "" \
+              --replace-fail "migration = [f, new_monitor, display.ws, true];" \
+                "migration = [f, new_monitor, display.ws, false]; break;"
+          '';
+        });
+      };
+    })
+
     # msitools 0.106 builds, but its Bats suite fails on this nixpkgs revision.
     # LTspice needs msiextract from the resulting package.
     (_final: prev: {
