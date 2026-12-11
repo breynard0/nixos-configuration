@@ -33,6 +33,7 @@
 
     # Configure Ollama
     ./config/ollama.nix
+    ./config/ai.nix
 
     # 1Password desktop
     ./config/1password.nix
