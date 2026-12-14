@@ -163,11 +163,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795447237,
-        "narHash": "sha256-4P/hiNscQcc33gCcumzKGNCCO4pXaILxfc4VPhAxjm0=",
+        "lastModified": 1797287168,
+        "narHash": "sha256-6riq4Ga5SlvYcuJxpuTcqshykbIo1ctuphTvMP+1sdo=",
         "ref": "refs/heads/main",
-        "rev": "d77e16b40f3cbdcfe24fa6ae7e6a6405fc165c63",
-        "revCount": 11,
+        "rev": "0e6dff2520b0efcc3be47974aa9eba9358f92a9e",
+        "revCount": 12,
         "type": "git",
         "url": "ssh://git@github.com/breynard0/gappie-dashboard"
       },
