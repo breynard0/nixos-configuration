@@ -65,6 +65,7 @@ in
     muse-sounds-manager
     thunderbird
     zoom-us
+    signal-desktop
     libreoffice
     kicad
     gimp
