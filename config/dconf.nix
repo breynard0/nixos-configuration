@@ -59,7 +59,7 @@ in
       # <Super>period belongs to all-in-one-clipboard's emoji tab.
       "desktop/ibus/panel/emoji".hotkey = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
       "org/gnome/shell/extensions/all-in-one-clipboard".shortcut-open-clipboard = [ "<Super><Shift>v" ];
-      "org/gnome/shell/extensions/vitals".position-in-panel = 3;
+      "org/gnome/shell/extensions/vitals".position-in-panel = 0;
       "org/gnome/shell/extensions/audio-switch-shortcuts".cycle-output-hotkey = [ "<Super><Shift>a" ];
       "org/gnome/shell/extensions/quicksettings-audio-devices-hider".excluded-output-names = [
         "HDMI / DisplayPort 1 Output – Core Ultra 200V Series Processors HD Audio"
