@@ -15,10 +15,6 @@ let
     '';
   };
   custom = import ../pkgs { inherit pkgs inputs; };
-  # Newer nixpkgs renamed the argument to electron_43.
-  obsidian = pkgs.obsidian.override (
-    old: if old ? electron_43 then { electron_43 = pkgs.electron_44; } else { electron = pkgs.electron_44; }
-  );
   # taut's stdout was 94% of the user journal.
   taut = pkgs.symlinkJoin {
     name = "taut-quiet";
