@@ -34,6 +34,9 @@
       {
         appId = "com.github.tchx84.Flatseal";
       }
+      {
+        appId = "me.amankhanna.opendeck";
+      }
     ];
 
     # ~/.themes and ~/.icons are symlinks into the store, which the sandbox

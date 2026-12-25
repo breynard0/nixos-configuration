@@ -21,6 +21,11 @@
   services.udev.packages = [
     pkgs.probe-rs-tools
     pkgs.openocd
+    # Stream Deck. uaccess only applies from rules sorted before 73-seat-late.
+    (pkgs.writeTextDir "lib/udev/rules.d/70-streamdeck.rules" ''
+      SUBSYSTEM=="usb", ATTR{idVendor}=="0fd9", TAG+="uaccess"
+      KERNEL=="hidraw*", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
+    '')
   ];
 
   services.udev.extraRules = ''
