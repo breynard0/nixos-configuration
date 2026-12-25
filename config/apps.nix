@@ -78,6 +78,7 @@ in
     kdePackages.filelight
     simulide
     gnome-network-displays
+    wmctrl
     popsicle
     wxformbuilder
     inkscape
