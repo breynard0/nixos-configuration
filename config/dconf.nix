@@ -27,6 +27,7 @@ in
           pkgs.gnomeExtensions.caffeine.extensionUuid
           pkgs.gnomeExtensions.quick-settings-audio-devices-hider.extensionUuid
           pkgs.gnomeExtensions.audio-switch-shortcuts.extensionUuid
+          pkgs.gnomeExtensions.activate-window-by-title.extensionUuid
           custom.dinosaur-lockscreen.extensionUuid
         ];
       };

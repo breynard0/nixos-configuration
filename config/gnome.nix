@@ -25,6 +25,7 @@ in
     gnomeExtensions.caffeine
     gnomeExtensions.quick-settings-audio-devices-hider
     gnomeExtensions.audio-switch-shortcuts
+    gnomeExtensions.activate-window-by-title
     custom.dinosaur-lockscreen
 
     # appindicator spawns gjs for some tray menus.
