@@ -79,6 +79,7 @@ in
     simulide
     gnome-network-displays
     wmctrl
+    playerctl
     popsicle
     wxformbuilder
     inkscape
