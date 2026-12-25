@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   services.flatpak = {
@@ -65,6 +65,18 @@
         enable = true;
         onCalendar = "weekly";
       };
+    };
+  };
+
+  systemd.user.services.opendeck = {
+    description = "OpenDeck for the Stream Deck";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.flatpak}/bin/flatpak run me.amankhanna.opendeck --hide";
+      Restart = "on-failure";
+      RestartSec = 5;
     };
   };
 }

@@ -28,6 +28,7 @@ in
           pkgs.gnomeExtensions.quick-settings-audio-devices-hider.extensionUuid
           pkgs.gnomeExtensions.audio-switch-shortcuts.extensionUuid
           pkgs.gnomeExtensions.activate-window-by-title.extensionUuid
+          pkgs.gnomeExtensions.window-calls.extensionUuid
           custom.dinosaur-lockscreen.extensionUuid
         ];
       };
